@@ -9,6 +9,7 @@
 lime:{50:V('l50'),100:V('l100'),200:V('l200'),300:V('l300'),400:V('l400'),500:V('l500'),600:V('l600'),700:V('l700'),800:V('l800'),900:V('l900')},
 slate:{50:'#fafafa',100:'#f4f4f5',200:'#e4e4e7',300:'#d4d4d8',400:'#a1a1aa',500:'#71717a',600:'#52525b',700:'#3f3f46',800:V('d8'),900:V('d9')}}}}}</script>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
 :root{--l50:255 247 237;--l100:255 237 213;--l200:254 215 170;--l300:253 186 116;--l400:251 146 60;--l500:249 115 22;--l600:234 88 12;--l700:194 65 12;--l800:154 52 18;--l900:124 45 18;--d9:11 11 12;--d8:28 28 31}
 body{font-family:'Noto Sans Myanmar',sans-serif}
@@ -33,7 +34,7 @@ body{font-family:'Noto Sans Myanmar',sans-serif}
       <button class="bg-lime-500 text-slate-900 font-bold px-5 rounded-r-lg text-sm">ရှာမည်</button>
     </div>
     <div class="order-2 sm:order-3 ml-auto flex items-center gap-2 shrink-0 text-sm">
-      <button onclick="openM('trackM')" class="px-3 py-2 rounded-lg hover:bg-slate-100 font-semibold">အော်ဒါစစ်ရန်</button>
+      <button onclick="openTrack()" class="px-3 py-2 rounded-lg hover:bg-slate-100 font-semibold">အော်ဒါစစ်ရန်</button>
       <button onclick="openM('cartM')" class="relative px-3 py-2 rounded-lg bg-slate-900 text-white font-bold">ဈေးခြင်း
         <span id="cnt" class="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-lime-500 text-slate-900 text-xs grid place-items-center">0</span></button>
     </div>
@@ -80,7 +81,16 @@ body{font-family:'Noto Sans Myanmar',sans-serif}
   </section>
 </main>
 
-<footer class="bg-slate-900 text-slate-400 text-sm mt-8"><div class="max-w-6xl mx-auto px-4 py-6 text-center"><b id="ftName" class="text-white">JDS<span class="text-lime-500">.shop</span></b><p id="ftText" class="mt-1">ကားနှင့် အိုးဝေ အလှဆင်ပစ္စည်းများ · © JDS Car Accessories</p></div></footer>
+<footer class="bg-slate-900 text-slate-400 text-sm mt-8"><div class="max-w-6xl mx-auto px-4 py-6 text-center"><b id="ftName" class="text-white">JDS<span class="text-lime-500">.shop</span></b><p id="ftText" class="mt-1">ကားနှင့် အိုးဝေ အလှဆင်ပစ္စည်းများ · © JDS Car Accessories</p>
+  <div class="flex flex-wrap justify-center gap-3 mt-4">
+    <a class="ctV inline-flex items-center gap-2 px-4 py-2 rounded-full text-white text-sm font-semibold" style="background:#7360f2" href="viber://chat?number=%2B959989222845"><i class="fa-brands fa-viber"></i> Viber <span class="vNum">09989222845</span></a>
+    <a class="ctT inline-flex items-center gap-2 px-4 py-2 rounded-full text-white text-sm font-semibold border border-slate-600" style="background:#000" href="https://www.tiktok.com/@jdscaraccessoriesshop" target="_blank" rel="noopener"><i class="fa-brands fa-tiktok"></i> TikTok</a>
+  </div></div></footer>
+
+<div class="fixed right-3 bottom-4 z-30 flex flex-col gap-3">
+  <a class="ctV w-12 h-12 rounded-full grid place-items-center text-white text-2xl shadow-lg" style="background:#7360f2" href="viber://chat?number=%2B959989222845" aria-label="Viber ဖြင့်ဆက်သွယ်ရန်"><i class="fa-brands fa-viber"></i></a>
+  <a class="ctT w-12 h-12 rounded-full grid place-items-center text-white text-2xl shadow-lg" style="background:#000" href="https://www.tiktok.com/@jdscaraccessoriesshop" target="_blank" rel="noopener" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+</div>
 
 <!-- Product detail -->
 <div id="pM" class="hidden fixed inset-0 z-40 bg-black/60 flex items-end sm:items-center justify-center" onclick="if(event.target===this)closeM('pM')">
@@ -107,13 +117,14 @@ body{font-family:'Noto Sans Myanmar',sans-serif}
       <p class="font-bold text-lg">အော်ဒါတင်ပြီးပါပြီ ✔</p>
       <p class="text-sm text-slate-600 mt-1">အော်ဒါနံပါတ် (ကြည့်ရန်သိမ်းထားပါ)</p>
       <p id="oid" class="font-mono bg-slate-100 rounded-lg p-2 mt-2 select-all break-all"></p>
+      <button onclick="closeM('cartM');openTrack()" class="mt-3 w-full bg-slate-900 text-white font-bold rounded-lg py-2.5">🚚 အော်ဒါ ဘယ်ရောက်ပြီလဲ ကြည့်မည်</button>
     </div>
   </div>
 </div>
 
 <!-- Track -->
 <div id="trackM" class="hidden fixed inset-0 z-40 bg-black/60 flex items-end sm:items-center justify-center">
-  <div class="bg-white w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl p-4">
+  <div class="bg-white w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl p-4 max-h-[90vh] overflow-y-auto">
     <div class="flex justify-between items-center mb-3"><h2 class="font-bold text-lg">အော်ဒါစစ်ရန်</h2><button onclick="closeM('trackM')" class="text-2xl leading-none">&times;</button></div>
     <div class="flex gap-2"><input id="tId" placeholder="အော်ဒါနံပါတ်" class="flex-1 min-w-0 border rounded-lg px-3 py-2 text-sm"><button onclick="track()" class="bg-slate-900 text-white rounded-lg px-4 text-sm">စစ်မည်</button></div>
     <div id="tRes" class="mt-3 text-sm"></div>
@@ -135,7 +146,7 @@ const firebaseConfig = {
 };
 const db = getFirestore(initializeApp(firebaseConfig));
 
-let products = [], cart = {}, cat = "All";
+let products = [], cart = {}, cat = "All", trackUrl = "";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ks = n => Number(n).toLocaleString() + " Ks";
 const $ = id => document.getElementById(id);
@@ -154,6 +165,9 @@ function theme(acc,dark){
   r.setProperty("--l500",a.join(" ")); r.setProperty("--d9",d.join(" ")); r.setProperty("--d8",mix(d,W,.1));
 }
 function applySite(s){
+  if(s.viber){const n=s.viber.replace(/\D/g,"").replace(/^0/,"95");document.querySelectorAll(".ctV").forEach(a=>a.href="viber://chat?number=%2B"+n);document.querySelectorAll(".vNum").forEach(e=>e.textContent=s.viber)}
+  if(/^https:\/\/(www\.)?tiktok\.com\//.test(s.tiktok||""))document.querySelectorAll(".ctT").forEach(a=>a.href=s.tiktok);
+  trackUrl = /^https:\/\//.test(s.trackUrl||"") ? s.trackUrl : "";
   if(isHex(s.accent)&&isHex(s.dark)) theme(s.accent,s.dark);
   const T=(id,v)=>{if(v)$(id).textContent=v};
   T("topbar",s.topbar);T("heroBadge",s.badge);T("heroSub",s.sub);T("ftText",s.footer);
@@ -249,23 +263,38 @@ window.placeOrder = async () => {
       total: ls.reduce((s,l)=>s+l.qty*Number(l.p.price),0),
       name, phone, address: addr, payment: $("cPay").value, status: "pending", createdAt: serverTimestamp()
     });
-    cart = {}; $("oid").textContent = ref.id;
+    cart = {}; $("oid").textContent = ref.id; saveId(ref.id);
     $("checkout").classList.add("hidden"); $("cartItems").innerHTML = ""; $("done").classList.remove("hidden"); $("cnt").textContent = 0;
   } catch (e) { $("cErr").textContent = "အော်ဒါမတင်နိုင်ပါ - ပြန်စမ်းကြည့်ပါ"; }
   $("orderBtn").disabled = false;
 };
 
-const STATUS = {pending:"အတည်ပြုရန်စောင့်ဆိုင်းနေသည်", confirmed:"အတည်ပြုပြီး - ပြင်ဆင်နေသည်", delivered:"ပို့ဆောင်ပြီး", cancelled:"ပယ်ဖျက်ထားသည်"};
-window.track = async () => {
-  const id = $("tId").value.trim(); if (!id) return;
-  try {
-    const s = await getDoc(doc(db, "orders", id));
-    if (!s.exists()) { $("tRes").textContent = "ဤနံပါတ်ဖြင့် အော်ဒါမတွေ့ပါ"; return; }
-    const o = s.data();
-    $("tRes").innerHTML = `<p class="font-bold">${esc(STATUS[o.status]||o.status)}</p>
-      <p class="mt-1">${o.items.map(i=>esc(i.name)+" × "+i.qty).join("<br>")}</p>
-      <p class="mt-1 font-semibold">စုစုပေါင်း ${ks(o.total)}</p>`;
-  } catch (e) { $("tRes").textContent = "စစ်ဆေး၍မရပါ"; }
+const STEPS=[["pending","အော်ဒါတင်ပြီး"],["confirmed","အတည်ပြုပြီး"],["shipped","Deli အပ်ပြီး"],["transit","လမ်းမှာ"],["delivered","ရောက်ပြီ"]];
+const myIds=()=>{try{return JSON.parse(localStorage.getItem("jdsOrders")||"[]")}catch(e){return[]}};
+const saveId=id=>{try{localStorage.setItem("jdsOrders",JSON.stringify([id,...myIds().filter(x=>x!==id)].slice(0,10)))}catch(e){}};
+function orderCard(id,o){
+  const cur=STEPS.findIndex(x=>x[0]===o.status);
+  const tl=o.status==="cancelled"?`<p class="mt-2 text-red-600 font-bold">ပယ်ဖျက်ထားသည်</p>`
+   :`<div class="flex mt-4">${STEPS.map(([k,l],i)=>`<div class="flex-1 text-center"><div class="h-1.5 ${i<=cur?'bg-lime-500':'bg-slate-200'}"></div><div class="mx-auto -mt-2.5 w-4 h-4 rounded-full border-2 ${i<=cur?'bg-lime-500 border-lime-500':'bg-white border-slate-300'}"></div><p class="text-[10px] leading-tight mt-1 ${i===cur?'font-bold':'text-slate-500'}">${l}</p></div>`).join("")}</div>`;
+  const link=o.trackNo&&trackUrl?`<a href="${esc(trackUrl.replace("{no}",encodeURIComponent(o.trackNo)))}" target="_blank" rel="noopener" class="inline-block mt-2 font-bold text-lime-700 underline">${esc(o.carrier||"BeeXpress")} ဝက်ဘ်ဆိုက်မှာ ကြည့်မည် →</a>`:"";
+  const trk=o.trackNo?`<div class="mt-3 bg-slate-100 rounded-lg p-2.5"><p class="text-xs text-slate-500">${esc(o.carrier||"BeeXpress")} Tracking နံပါတ်</p><p class="font-mono font-bold select-all">${esc(o.trackNo)}</p>${o.shipNote?`<p class="mt-1">📍 ${esc(o.shipNote)}</p>`:""}${link}</div>`:"";
+  return `<div class="border rounded-xl p-3 mb-3 text-sm"><p class="text-xs text-slate-400 break-all">#${esc(id)}</p>
+    <p class="mt-1">${(o.items||[]).map(i=>esc(i.name)+" × "+i.qty).join("<br>")}</p>
+    <p class="font-semibold mt-1">စုစုပေါင်း ${ks(o.total)}</p>${tl}${trk}</div>`;
+}
+window.openTrack=async()=>{
+  openM("trackM"); const ids=myIds();
+  if(!ids.length){$("tRes").innerHTML=`<p class="text-slate-500">သင့်ဖုန်းမှ တင်ထားသော အော်ဒါမရှိသေးပါ။ အော်ဒါနံပါတ်ရှိရင် အပေါ်မှာ ရိုက်ထည့်ပါ။</p>`;return}
+  $("tRes").innerHTML=`<p class="text-slate-500">ရှာနေသည်...</p>`;
+  try{const r=await Promise.all(ids.map(id=>getDoc(doc(db,"orders",id))));
+    $("tRes").innerHTML=r.filter(x=>x.exists()).map(x=>orderCard(x.id,x.data())).join("")||`<p class="text-slate-500">အော်ဒါမတွေ့ပါ</p>`}
+  catch(e){$("tRes").textContent="စစ်ဆေး၍မရပါ"}
+};
+window.track=async()=>{
+  const id=$("tId").value.trim(); if(!id)return;
+  try{const x=await getDoc(doc(db,"orders",id));
+    $("tRes").innerHTML=x.exists()?orderCard(x.id,x.data()):`<p>ဤနံပါတ်ဖြင့် အော်ဒါမတွေ့ပါ</p>`; if(x.exists())saveId(x.id)}
+  catch(e){$("tRes").textContent="စစ်ဆေး၍မရပါ"}
 };
 render();
 </script>

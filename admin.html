@@ -85,6 +85,9 @@ body{font-family:'Noto Sans Myanmar',sans-serif}</style>
         <input id="sSub" placeholder="Banner စာကြောင်းငယ်" class="border rounded-lg px-3 py-2">
         <textarea id="sTitle" rows="2" placeholder="Banner ခေါင်းစဉ်ကြီး" class="col-span-2 border rounded-lg px-3 py-2"></textarea>
         <input id="sFooter" placeholder="Footer စာ" class="col-span-2 border rounded-lg px-3 py-2">
+        <input id="sViber" placeholder="Viber ဖုန်းနံပါတ် (09...)" class="border rounded-lg px-3 py-2">
+        <input id="sTiktok" placeholder="TikTok လင့်ခ် (https://www.tiktok.com/@...)" class="border rounded-lg px-3 py-2">
+        <input id="sTrackUrl" placeholder="BeeXpress tracking စာမျက်နှာလင့်ခ် (https://...) - နံပါတ်နေရာကို {no} လို့ရေးနိုင်" class="col-span-2 border rounded-lg px-3 py-2">
       </div>
       <div class="grid grid-cols-2 gap-3">
         <div><p class="font-semibold mb-1">Banner ပုံ</p><img id="sBanPrev" alt="" class="hidden w-full h-20 object-cover rounded-lg border mb-1">
@@ -118,7 +121,7 @@ const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestor
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ks = n => Number(n).toLocaleString() + " Ks";
-const ST = {pending:["အတည်ပြုရန်","bg-amber-100 text-amber-800"], confirmed:["အတည်ပြုပြီး","bg-blue-100 text-blue-800"], delivered:["ပို့ပြီး","bg-lime-100 text-lime-800"], cancelled:["ပယ်ဖျက်","bg-slate-200 text-slate-600"]};
+const ST = {pending:["အတည်ပြုရန်","bg-amber-100 text-amber-800"], confirmed:["အတည်ပြုပြီး","bg-blue-100 text-blue-800"], shipped:["Deli အပ်ပြီး","bg-purple-100 text-purple-800"], transit:["လမ်းမှာ","bg-indigo-100 text-indigo-800"], delivered:["ရောက်ပြီ","bg-lime-100 text-lime-800"], cancelled:["ပယ်ဖျက်","bg-slate-200 text-slate-600"]};
 
 let orders = [], products = [], filter = "all", editId = null, unsubs = [];
 
@@ -149,7 +152,7 @@ window.tab = t => {
 function drawOrders() {
   $("sAll").textContent = orders.length;
   $("sPend").textContent = orders.filter(o=>o.status==="pending").length;
-  $("sRev").textContent = ks(orders.filter(o=>["confirmed","delivered"].includes(o.status)).reduce((s,o)=>s+o.total,0));
+  $("sRev").textContent = ks(orders.filter(o=>["confirmed","shipped","transit","delivered"].includes(o.status)).reduce((s,o)=>s+o.total,0));
   $("filters").innerHTML = [["all","အားလုံး"],...Object.entries(ST).map(([k,v])=>[k,v[0]])]
     .map(([k,l]) => `<button onclick="setFilter('${k}')" class="shrink-0 px-3 py-1.5 rounded-full ${k===filter?'bg-lime-500 text-slate-900 font-bold':'bg-white border'}">${l}</button>`).join("");
   const list = orders.filter(o => filter==="all" || o.status===filter);
@@ -164,9 +167,9 @@ function drawOrders() {
       <p class="text-xs text-slate-400 select-all break-all">${o.id}</p>
       <div class="flex gap-2 mt-3">
         ${o.status==="pending"?`<button onclick="setStatus('${o.id}','confirmed')" class="px-3 py-1.5 bg-lime-500 font-bold rounded-lg">အတည်ပြု</button>`:""}
-        ${o.status==="confirmed"?`<button onclick="setStatus('${o.id}','delivered')" class="px-3 py-1.5 bg-slate-900 text-white rounded-lg">ပို့ပြီး</button>`:""}
+        
         ${["pending","confirmed"].includes(o.status)?`<button onclick="setStatus('${o.id}','cancelled')" class="px-3 py-1.5 border rounded-lg">ပယ်ဖျက်</button>`:""}
-      </div></div>`;
+      </div>${shipForm(o)}</div>`;
   }).join("") : `<p class="text-center text-slate-500 py-10">အော်ဒါမရှိသေးပါ</p>`;
 }
 window.setFilter = f => { filter = f; drawOrders(); };
@@ -242,14 +245,25 @@ window.setPreset=i=>{$("sAccent").value=PRESETS[i][1];$("sDark").value=PRESETS[i
 function fillS(){
   $("sAccent").value=isHex(S.accent)?S.accent:"#f97316"; $("sDark").value=isHex(S.dark)?S.dark:"#0b0b0c";
   $("sName").value=S.shopName||""; $("sLogoText").value=S.logoText||""; $("sTopbar").value=S.topbar||""; $("sBadge").value=S.badge||"";
-  $("sSub").value=S.sub||""; $("sTitle").value=S.title||""; $("sFooter").value=S.footer||"";
+  $("sSub").value=S.sub||""; $("sTitle").value=S.title||""; $("sFooter").value=S.footer||""; $("sTrackUrl").value=S.trackUrl||""; $("sViber").value=S.viber||""; $("sTiktok").value=S.tiktok||"";
   sBan=S.bannerImage||""; sLogo=S.logoImage||""; showImg("sBanPrev",sBan); showImg("sLogoPrev",sLogo);
 }
 window.saveSite=async()=>{
   const g=id=>$(id).value.trim();
-  const data={accent:$("sAccent").value,dark:$("sDark").value,shopName:g("sName"),logoText:g("sLogoText"),topbar:g("sTopbar"),badge:g("sBadge"),sub:g("sSub"),title:g("sTitle"),footer:g("sFooter"),bannerImage:sBan,logoImage:sLogo};
+  const data={accent:$("sAccent").value,dark:$("sDark").value,shopName:g("sName"),logoText:g("sLogoText"),topbar:g("sTopbar"),badge:g("sBadge"),sub:g("sSub"),title:g("sTitle"),footer:g("sFooter"),trackUrl:g("sTrackUrl"),viber:g("sViber"),tiktok:g("sTiktok"),bannerImage:sBan,logoImage:sLogo};
   try{await setDoc(doc(db,"settings","site"),data,{merge:true});$("sMsg").textContent="သိမ်းပြီးပါပြီ ✔ ဆိုင်ရှေ့မှာ ချက်ချင်းပြောင်းပါမယ်";}
   catch(e){$("sMsg").textContent="သိမ်း၍မရပါ - Firestore Rules မှာ settings ထည့်ထားလား စစ်ပါ";}
+};
+const shipForm=o=>["confirmed","shipped","transit"].includes(o.status)?`<div class="mt-3 border-t pt-3 grid grid-cols-2 gap-2">
+ <p class="col-span-2 font-semibold">🚚 BeeXpress Deli အချက်အလက်</p>
+ <input id="tn-${o.id}" value="${esc(o.trackNo||"")}" placeholder="Tracking နံပါတ်" class="border rounded-lg px-3 py-2">
+ <select id="ts-${o.id}" class="border rounded-lg px-3 py-2 bg-white">${[["shipped","Deli အပ်ပြီး"],["transit","လမ်းမှာ"],["delivered","ရောက်ပြီ"]].map(([k,l])=>`<option value="${k}" ${(o.status===k||(o.status==="confirmed"&&k==="shipped"))?"selected":""}>${l}</option>`).join("")}</select>
+ <input id="tt-${o.id}" value="${esc(o.shipNote||"")}" placeholder="မှတ်ချက် (ဥပမာ - ရန်ကုန်ဂိတ်ရောက်ပြီ)" class="col-span-2 border rounded-lg px-3 py-2">
+ <button onclick="saveShip('${o.id}')" class="col-span-2 bg-slate-900 text-white font-bold rounded-lg py-2">သိမ်းမည်</button></div>`:"";
+window.saveShip=async id=>{
+  const no=$("tn-"+id).value.trim(), st=$("ts-"+id).value;
+  if(!no&&st!=="delivered"){alert("Tracking နံပါတ် ထည့်ပါ");return}
+  await updateDoc(doc(db,"orders",id),{status:st,trackNo:no,carrier:"BeeXpress",shipNote:$("tt-"+id).value.trim(),updatedAt:Date.now()});
 };
 </script>
 </body>
