@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JDS Shop - ကားနှင့် အိုးဝေ အလှဆင်ပစ္စည်းများ</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{colors:{
+lime:{50:'#fff7ed',100:'#ffedd5',200:'#fed7aa',300:'#fdba74',400:'#fb923c',500:'#f97316',600:'#ea580c',700:'#c2410c',800:'#9a3412',900:'#7c2d12'},
+slate:{50:'#fafafa',100:'#f4f4f5',200:'#e4e4e7',300:'#d4d4d8',400:'#a1a1aa',500:'#71717a',600:'#52525b',700:'#3f3f46',800:'#1c1c1f',900:'#0b0b0c'}}}}}</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body{font-family:'Noto Sans Myanmar',sans-serif}
+.card{transition:box-shadow .2s,transform .2s}
+.card:hover{box-shadow:0 10px 24px -8px rgba(249,115,22,.4);transform:translateY(-2px)}
+.nosb::-webkit-scrollbar{display:none}.nosb{scrollbar-width:none}
+.clamp2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+</style>
+</head>
+<body class="bg-slate-100 text-slate-900">
+
+<div class="bg-slate-900 text-lime-300 text-xs text-center py-1.5 px-2">ကားနှင့် အိုးဝေ အလှဆင်ပစ္စည်းများ · COD / KPay / WavePay လက်ခံသည် · မြို့တိုင်းသို့ ပို့ဆောင်ပေးသည်</div>
+
+<header class="sticky top-0 z-30 bg-white shadow">
+  <div class="max-w-6xl mx-auto px-3 py-2 flex flex-wrap items-center gap-2 sm:gap-4">
+    <div class="flex items-center gap-2 shrink-0 order-1">
+      <span class="w-10 h-10 rounded-xl bg-lime-500 text-slate-900 grid place-items-center font-black text-lg">J</span>
+      <b class="text-xl tracking-tight">JDS<span class="text-lime-500">.shop</span></b>
+    </div>
+    <div class="order-3 sm:order-2 w-full sm:w-auto sm:flex-1 flex">
+      <input id="q" oninput="render()" placeholder="Dashcam, LED, CarPlay ရှာရန်..." class="flex-1 min-w-0 border-2 border-r-0 border-lime-500 rounded-l-lg px-3 py-2 text-sm outline-none">
+      <button class="bg-lime-500 text-slate-900 font-bold px-5 rounded-r-lg text-sm">ရှာမည်</button>
+    </div>
+    <div class="order-2 sm:order-3 ml-auto flex items-center gap-2 shrink-0 text-sm">
+      <button onclick="openM('trackM')" class="px-3 py-2 rounded-lg hover:bg-slate-100 font-semibold">အော်ဒါစစ်ရန်</button>
+      <button onclick="openM('cartM')" class="relative px-3 py-2 rounded-lg bg-slate-900 text-white font-bold">ဈေးခြင်း
+        <span id="cnt" class="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-lime-500 text-slate-900 text-xs grid place-items-center">0</span></button>
+    </div>
+  </div>
+  <nav id="cats" class="max-w-6xl mx-auto px-3 pb-2 flex gap-2 overflow-x-auto nosb text-sm"></nav>
+</header>
+
+<main class="max-w-6xl mx-auto px-3 py-4 space-y-5">
+  <!-- Banner -->
+  <section class="grid lg:grid-cols-3 gap-3">
+    <div class="lg:col-span-2 rounded-2xl bg-gradient-to-r from-lime-500 to-lime-600 p-6 sm:p-8 text-slate-900 flex flex-col justify-center min-h-[170px]">
+      <p class="text-xs font-bold bg-slate-900 text-lime-400 w-fit px-2.5 py-1 rounded-full">NEW ARRIVALS</p>
+      <h1 class="text-2xl sm:text-4xl font-extrabold mt-2 leading-snug">ကားနှင့် အိုးဝေ<br>အလှဆင်ပစ္စည်းများ</h1>
+      <p class="text-sm mt-1 font-semibold">စစ်မှန်သောပစ္စည်း · အိမ်ရောက်ငွေချေ</p>
+    </div>
+    <div class="grid grid-cols-2 lg:grid-cols-1 gap-3">
+      <div class="rounded-2xl bg-slate-900 text-white p-4 flex flex-col justify-center"><p class="text-lime-400 font-bold text-sm">Flash Sale</p><p class="text-xs text-slate-300 mt-1">လျှော့ဈေးပစ္စည်းများကို အောက်တွင်ကြည့်ပါ</p></div>
+      <div class="rounded-2xl bg-white border-2 border-lime-500 p-4 flex flex-col justify-center"><p class="font-bold text-sm">COD ဝန်ဆောင်မှု</p><p class="text-xs text-slate-500 mt-1">ပစ္စည်းရောက်မှ ငွေချေနိုင်ပါသည်</p></div>
+    </div>
+  </section>
+
+  <!-- Trust -->
+  <section class="grid grid-cols-2 md:grid-cols-4 gap-2 text-center text-xs sm:text-sm font-semibold">
+    <div class="bg-white rounded-xl py-3">✔ စစ်မှန်သောပစ္စည်း</div><div class="bg-white rounded-xl py-3">🚚 မြန်ဆန်စွာပို့ဆောင်</div>
+    <div class="bg-white rounded-xl py-3">💵 COD / Mobile Pay</div><div class="bg-white rounded-xl py-3">🎧 ကားအလိုက်အကြံပေး</div>
+  </section>
+
+  <!-- Flash sale -->
+  <section id="flash" class="hidden bg-white rounded-2xl overflow-hidden">
+    <div class="bg-slate-900 text-white px-4 py-2.5 flex items-center justify-between"><b class="text-lime-400">⚡ Flash Sale</b><span class="text-xs text-slate-300">လျှော့ဈေးများ</span></div>
+    <div id="flashRow" class="flex gap-3 overflow-x-auto nosb p-3"></div>
+  </section>
+
+  <!-- All products -->
+  <section>
+    <div class="flex items-center justify-between mb-3">
+      <h2 class="font-bold text-lg" id="secTitle">ပစ္စည်းအားလုံး</h2>
+      <select id="sort" onchange="render()" class="border rounded-lg px-2 py-1.5 text-sm bg-white">
+        <option value="">ပုံမှန်</option><option value="asc">ဈေးနည်း → များ</option><option value="desc">ဈေးများ → နည်း</option><option value="disc">လျှော့ဈေးအများဆုံး</option>
+      </select>
+    </div>
+    <div id="grid" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-3"></div>
+    <p id="empty" class="hidden text-center text-slate-500 py-16 bg-white rounded-2xl">ပစ္စည်းမတွေ့ပါ</p>
+  </section>
+</main>
+
+<footer class="bg-slate-900 text-slate-400 text-sm mt-8"><div class="max-w-6xl mx-auto px-4 py-6 text-center"><b class="text-white">JDS<span class="text-lime-500">.shop</span></b><p class="mt-1">ကားနှင့် အိုးဝေ အလှဆင်ပစ္စည်းများ · © JDS Car Accessories</p></div></footer>
+
+<!-- Product detail -->
+<div id="pM" class="hidden fixed inset-0 z-40 bg-black/60 flex items-end sm:items-center justify-center" onclick="if(event.target===this)closeM('pM')">
+  <div class="bg-white w-full sm:max-w-lg rounded-t-2xl sm:rounded-2xl overflow-hidden max-h-[92vh] overflow-y-auto">
+    <div id="pBody"></div>
+  </div>
+</div>
+
+<!-- Cart -->
+<div id="cartM" class="hidden fixed inset-0 z-40 bg-black/60 flex items-end sm:items-center justify-center">
+  <div class="bg-white w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl p-4 max-h-[90vh] overflow-y-auto">
+    <div class="flex justify-between items-center mb-3"><h2 class="font-bold text-lg">ဈေးခြင်း</h2><button onclick="closeM('cartM')" class="text-2xl leading-none">&times;</button></div>
+    <div id="cartItems" class="divide-y"></div>
+    <div id="checkout" class="mt-3 space-y-2">
+      <p class="font-bold text-right">စုစုပေါင်း <span id="total" class="text-lime-600">0</span> Ks</p>
+      <input id="cName" placeholder="အမည်" class="w-full border rounded-lg px-3 py-2 text-sm">
+      <input id="cPhone" type="tel" placeholder="ဖုန်းနံပါတ်" class="w-full border rounded-lg px-3 py-2 text-sm">
+      <textarea id="cAddr" rows="2" placeholder="ပို့ဆောင်ရမည့်လိပ်စာ" class="w-full border rounded-lg px-3 py-2 text-sm"></textarea>
+      <select id="cPay" class="w-full border rounded-lg px-3 py-2 text-sm"><option>COD (အိမ်ရောက်ငွေချေ)</option><option>KPay</option><option>WavePay</option></select>
+      <button id="orderBtn" onclick="placeOrder()" class="w-full bg-lime-500 hover:bg-lime-400 text-slate-900 font-bold rounded-lg py-2.5">အော်ဒါတင်မည်</button>
+      <p id="cErr" class="text-red-600 text-sm"></p>
+    </div>
+    <div id="done" class="hidden text-center py-6">
+      <p class="font-bold text-lg">အော်ဒါတင်ပြီးပါပြီ ✔</p>
+      <p class="text-sm text-slate-600 mt-1">အော်ဒါနံပါတ် (ကြည့်ရန်သိမ်းထားပါ)</p>
+      <p id="oid" class="font-mono bg-slate-100 rounded-lg p-2 mt-2 select-all break-all"></p>
+    </div>
+  </div>
+</div>
+
+<!-- Track -->
+<div id="trackM" class="hidden fixed inset-0 z-40 bg-black/60 flex items-end sm:items-center justify-center">
+  <div class="bg-white w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl p-4">
+    <div class="flex justify-between items-center mb-3"><h2 class="font-bold text-lg">အော်ဒါစစ်ရန်</h2><button onclick="closeM('trackM')" class="text-2xl leading-none">&times;</button></div>
+    <div class="flex gap-2"><input id="tId" placeholder="အော်ဒါနံပါတ်" class="flex-1 min-w-0 border rounded-lg px-3 py-2 text-sm"><button onclick="track()" class="bg-slate-900 text-white rounded-lg px-4 text-sm">စစ်မည်</button></div>
+    <div id="tRes" class="mt-3 text-sm"></div>
+  </div>
+</div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getFirestore,collection,onSnapshot,addDoc,doc,getDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+// ⚠ Firebase config ကို သင့် project ရဲ့တန်ဖိုးအတိုင်း ထည့်ပါ
+const firebaseConfig = {
+  apiKey: "AIzaSyAQKJ2NIRkdqg4pd3197f35bUS8EApC1Go",
+  authDomain: "jds-shop-app.firebaseapp.com",
+  projectId: "jds-shop-app",
+  storageBucket: "jds-shop-app.firebasestorage.app",
+  messagingSenderId: "673115100315",
+  appId: "1:673115100315:web:c4a3a40c3e1ba6dd44623e"
+};
+const db = getFirestore(initializeApp(firebaseConfig));
+
+let products = [], cart = {}, cat = "All";
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ks = n => Number(n).toLocaleString() + " Ks";
+const $ = id => document.getElementById(id);
+const disc = p => Number(p.oldPrice) > Number(p.price) ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
+
+onSnapshot(collection(db, "products"), snap => {
+  products = snap.docs.map(d => ({id: d.id, ...d.data()})).filter(p => p.active !== false);
+  render();
+});
+
+function card(p, w = "") {
+  const out = Number(p.stock) <= 0, d = disc(p);
+  return `<div class="card ${w} bg-white rounded-xl border border-slate-200 overflow-hidden flex flex-col cursor-pointer" onclick="openP('${p.id}')">
+    <div class="relative aspect-square bg-slate-100">${p.image?`<img src="${esc(p.image)}" alt="" class="w-full h-full object-cover" loading="lazy">`:""}
+      ${d?`<span class="absolute top-2 left-2 bg-lime-500 text-slate-900 text-xs font-extrabold px-2 py-0.5 rounded">-${d}%</span>`:""}
+      ${out?`<span class="absolute inset-0 bg-white/70 grid place-items-center font-bold text-slate-600">ကုန်သွားပြီ</span>`:""}</div>
+    <div class="p-2.5 flex-1 flex flex-col">
+      <p class="text-sm clamp2 leading-snug flex-1">${esc(p.name)}</p>
+      <p class="font-extrabold text-lime-600 mt-1">${ks(p.price)}</p>
+      ${d?`<p class="text-xs text-slate-400 line-through">${ks(p.oldPrice)}</p>`:`<p class="text-xs">&nbsp;</p>`}
+      <button ${out?"disabled":""} onclick="event.stopPropagation();add('${p.id}')" class="mt-1.5 text-sm font-bold rounded-lg py-1.5 ${out?'bg-slate-200 text-slate-400':'bg-lime-500 hover:bg-lime-400 text-slate-900'}">${out?"ကုန်သွားပြီ":"ခြင်းထဲထည့်"}</button>
+    </div></div>`;
+}
+
+window.render = () => {
+  const cats = ["All", ...new Set(products.map(p => p.category).filter(Boolean))];
+  $("cats").innerHTML = cats.map(c => `<button onclick="setCat('${esc(c)}')" class="shrink-0 px-3.5 py-1.5 rounded-full ${c===cat?'bg-lime-500 text-slate-900 font-bold':'bg-slate-100 hover:bg-slate-200'}">${c==="All"?"အားလုံး":esc(c)}</button>`).join("");
+  const q = $("q").value.toLowerCase(), s = $("sort").value;
+  let list = products.filter(p => (cat==="All"||p.category===cat) && (p.name||"").toLowerCase().includes(q));
+  if (s==="asc") list.sort((a,b)=>a.price-b.price); else if (s==="desc") list.sort((a,b)=>b.price-a.price); else if (s==="disc") list.sort((a,b)=>disc(b)-disc(a));
+  const fl = products.filter(p => disc(p) > 0 && Number(p.stock) > 0);
+  $("flash").classList.toggle("hidden", !fl.length || cat!=="All" || !!q);
+  $("flashRow").innerHTML = fl.map(p => card(p, "w-40 shrink-0")).join("");
+  $("secTitle").textContent = cat==="All" ? "ပစ္စည်းအားလုံး" : cat;
+  $("empty").classList.toggle("hidden", list.length>0);
+  $("grid").innerHTML = list.map(p => card(p)).join("");
+  renderCart();
+};
+window.setCat = c => { cat = c; render(); };
+
+window.openP = id => {
+  const p = products.find(x => x.id === id), d = disc(p), out = Number(p.stock) <= 0;
+  $("pBody").innerHTML = `<div class="aspect-video bg-slate-100">${p.image?`<img src="${esc(p.image)}" alt="" class="w-full h-full object-contain">`:""}</div>
+    <div class="p-4">
+      <div class="flex justify-between gap-3"><h3 class="font-bold text-lg leading-snug">${esc(p.name)}</h3><button onclick="closeM('pM')" class="text-2xl leading-none h-fit">&times;</button></div>
+      <p class="mt-2"><b class="text-2xl text-lime-600">${ks(p.price)}</b> ${d?`<span class="text-sm text-slate-400 line-through ml-1">${ks(p.oldPrice)}</span> <span class="bg-lime-500 text-xs font-extrabold px-2 py-0.5 rounded">-${d}%</span>`:""}</p>
+      <p class="text-sm text-slate-500 mt-1">${esc(p.category)} · ${out?"ကုန်သွားပြီ":"လက်ကျန် "+p.stock}</p>
+      ${p.desc?`<p class="text-sm mt-3 whitespace-pre-line">${esc(p.desc)}</p>`:""}
+      <button ${out?"disabled":""} onclick="add('${p.id}');closeM('pM');openM('cartM')" class="w-full mt-4 font-bold rounded-lg py-3 ${out?'bg-slate-200 text-slate-400':'bg-lime-500 hover:bg-lime-400 text-slate-900'}">${out?"ကုန်သွားပြီ":"ခြင်းထဲထည့်ပြီး ဝယ်မည်"}</button>
+    </div>`;
+  openM("pM");
+};
+
+window.add = id => {
+  const p = products.find(x => x.id === id);
+  if ((cart[id]||0) < Number(p.stock)) cart[id] = (cart[id]||0) + 1;
+  renderCart();
+};
+window.chg = (id, d) => {
+  cart[id] = (cart[id]||0) + d;
+  const p = products.find(x => x.id === id);
+  if (cart[id] <= 0 || !p) delete cart[id];
+  else if (cart[id] > Number(p.stock)) cart[id] = Number(p.stock);
+  renderCart();
+};
+function lines() { return Object.entries(cart).map(([id,qty]) => ({p: products.find(x=>x.id===id), qty})).filter(l => l.p); }
+function renderCart() {
+  const ls = lines();
+  $("cnt").textContent = ls.reduce((s,l)=>s+l.qty,0);
+  $("cartItems").innerHTML = ls.length ? ls.map(({p,qty}) => `<div class="py-2 flex items-center gap-2 text-sm">
+    <div class="flex-1 min-w-0"><p class="font-semibold truncate">${esc(p.name)}</p><p class="text-slate-500">${ks(p.price)}</p></div>
+    <button onclick="chg('${p.id}',-1)" class="w-7 h-7 rounded bg-slate-100">−</button><b>${qty}</b>
+    <button onclick="chg('${p.id}',1)" class="w-7 h-7 rounded bg-slate-100">+</button></div>`).join("")
+    : `<p class="text-center text-slate-500 py-6">ဈေးခြင်းထဲ ပစ္စည်းမရှိသေးပါ</p>`;
+  $("total").textContent = ls.reduce((s,l)=>s+l.qty*Number(l.p.price),0).toLocaleString();
+  $("checkout").classList.toggle("hidden", !ls.length);
+}
+
+window.openM = id => $(id).classList.remove("hidden");
+window.closeM = id => { $(id).classList.add("hidden"); if (id==="cartM") { $("done").classList.add("hidden"); renderCart(); } };
+
+window.placeOrder = async () => {
+  const ls = lines(), name = $("cName").value.trim(), phone = $("cPhone").value.trim(), addr = $("cAddr").value.trim();
+  if (!ls.length || !name || !phone || !addr) { $("cErr").textContent = "အမည်၊ ဖုန်း၊ လိပ်စာ ပြည့်စုံစွာ ဖြည့်ပါ"; return; }
+  $("cErr").textContent = ""; $("orderBtn").disabled = true;
+  try {
+    const ref = await addDoc(collection(db, "orders"), {
+      items: ls.map(l => ({id:l.p.id, name:l.p.name, price:Number(l.p.price), qty:l.qty})),
+      total: ls.reduce((s,l)=>s+l.qty*Number(l.p.price),0),
+      name, phone, address: addr, payment: $("cPay").value, status: "pending", createdAt: serverTimestamp()
+    });
+    cart = {}; $("oid").textContent = ref.id;
+    $("checkout").classList.add("hidden"); $("cartItems").innerHTML = ""; $("done").classList.remove("hidden"); $("cnt").textContent = 0;
+  } catch (e) { $("cErr").textContent = "အော်ဒါမတင်နိုင်ပါ - ပြန်စမ်းကြည့်ပါ"; }
+  $("orderBtn").disabled = false;
+};
+
+const STATUS = {pending:"အတည်ပြုရန်စောင့်ဆိုင်းနေသည်", confirmed:"အတည်ပြုပြီး - ပြင်ဆင်နေသည်", delivered:"ပို့ဆောင်ပြီး", cancelled:"ပယ်ဖျက်ထားသည်"};
+window.track = async () => {
+  const id = $("tId").value.trim(); if (!id) return;
+  try {
+    const s = await getDoc(doc(db, "orders", id));
+    if (!s.exists()) { $("tRes").textContent = "ဤနံပါတ်ဖြင့် အော်ဒါမတွေ့ပါ"; return; }
+    const o = s.data();
+    $("tRes").innerHTML = `<p class="font-bold">${esc(STATUS[o.status]||o.status)}</p>
+      <p class="mt-1">${o.items.map(i=>esc(i.name)+" × "+i.qty).join("<br>")}</p>
+      <p class="mt-1 font-semibold">စုစုပေါင်း ${ks(o.total)}</p>`;
+  } catch (e) { $("tRes").textContent = "စစ်ဆေး၍မရပါ"; }
+};
+render();
+</script>
+</body>
+</html>
